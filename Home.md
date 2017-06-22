@@ -6,5 +6,5 @@ When a large scale of servers share the same configuration and when some config 
 
 ## Concept（概论）
 There are three roles in ZKConfig: ZKConfig-Server, ZKConfig-Client and Zookeeper Server, they communicate like this:
-ZKConfig包含三个角色： ZKConfig-Server、ZKConfig-Client和Zookeeper服务端，它们之间按照如下方式通讯：
-![架构图](http://github.com/shushanfx/zkconfig-server/tree/doc/framework-construction.png)
+ZKConfig包含三个角色： ZKConfig-Server、ZKConfig-Client和Zookeeper服务端，它们之间按照如下方式通讯:    
+![架构图](../../doc/framework-construction.png)
