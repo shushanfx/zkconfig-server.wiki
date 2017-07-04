@@ -8,3 +8,17 @@ When a large scale of servers share the same configuration and when some config 
 There are three roles in ZKConfig: ZKConfig-Server, ZKConfig-Client and Zookeeper Server, they communicate like this:
 ZKConfig包含三个角色： ZKConfig-Server、ZKConfig-Client和Zookeeper服务端，它们之间按照如下方式通讯:    
 ![架构图](https://github.com/shushanfx/zkconfig-server/blob/master/doc/framework-construction.png?raw=true)
+
+## Struct (结构)
+ZKConfig has two main component: ZConfig and ZConnection, ZConfig is an config container, contains config content and other base information(eg. modified time). ZConnection is an object, represent a client connect to the zookeeper via zkconfig-client.
+ZKConfig 包含两个主要构建，ZConfig和ZConnection。 ZConfig是一个配置容器，包含了配置的内容和其他的一些基本信息信息（如修改时间）. ZConnection是一个客户端通过zkconfig-client连接zookeeper的实例。
+### ZConfig
+An instance for a config: Base information and config content. Base information are：
+配置实例：包括基本信息和配置的内容，其中基本信息包括：
+* created time（创建时间）
+* modified time（修改时间）
+* creator （创建人）
+* modifier （修改人）
+* description （描述）
+* history, content of different versions in history.(历史版本，不同版本的的内容)
+
