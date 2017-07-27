@@ -21,4 +21,22 @@ An instance for a config: Base information and config content. Base information 
 * modifier （修改人）
 * description （描述）
 * history, content of different versions in history.(历史版本，不同版本的的内容)
+### ZConnection
+An instance for a connection: if a new client connect to a server, a connection instance will be created dynamically.
+连接实例： 当客户端连接server时，一个新的连接实例会被动态创建。
+![](https://github.com/shushanfx/zkconfig-server/blob/master/doc/parse.png?raw=true)
+## Config content
+ZConfig支持三种格式的配置：java properties、json、yaml。客户端程序只需要调用想用的解析器即可完成content的解析。解析流程如下：
+
+解析之后的对象为ZKConfig实例，可以通过该实例提供的默认方法可以快速访问config内容。方法如下：
+```javascript
+getList(path, defaultValue ?)
+getString(path, defaultValue ? )
+getBoolean(path, defaultValue ? )
+getInteger(path, defaultValue ? )
+getFloat(path, defaultValue ? )
+getObject(path, defaultValue ?)
+// for js only.
+get(path, defaultValue ? ) 
+```
 
