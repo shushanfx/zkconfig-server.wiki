@@ -1,17 +1,22 @@
-ZKConfig is config system based on zookeeper. It aim at syncing config for a cluster, those who share the same config.
-## Why need this（为什么需要它）
-When a large scale of servers share the same configuration and when some config changed, it is horrible to edit the config one by one. So is there any framework to solve this, here is ZKConfig system.
+ZKConfig is a config system based on zookeeper. It aims at syncing config for a cluster that share a same config.
+
+## Why we need this（为什么需要它）
+When a large scale of servers share a same configuration and some configuration is changed, it is horrible to modify the config one by one. therefore is there a framework to handle this, so ZKConfig comes.
 
 当大量服务器共享配置，且配置发生改变时，如果一个一个修改，那将是一场噩梦。因此，ZKConfig便是为此而生。
 
 ## Concept（概论）
-There are three roles in ZKConfig: ZKConfig-Server, ZKConfig-Client and Zookeeper Server, they communicate like this:
-ZKConfig包含三个角色： ZKConfig-Server、ZKConfig-Client和Zookeeper服务端，它们之间按照如下方式通讯:    
+There are three roles in ZKConfig: ZKConfig-Server, ZKConfig-Client and Zookeeper cluster, they connect like this:
+ZKConfig包含三个角色： ZKConfig-Server、ZKConfig-Client和Zookeeper集群，它们之间按照如下方式通讯:    
 ![架构图](https://github.com/shushanfx/zkconfig-server/blob/master/doc/framework-construction.png?raw=true)
 
+* ZKConfig-Server read config from the Zookeeper cluster, and set the config back to the Zookeeper cluster;
+* ZKConfig-Client just read config from the Zookeeper cluster;
+* While ZKConfig-Service set config to Zookeeper cluster, A notification will be sent from cluster to ZKConfig-Client, and the event handle will be called in ZKConfig-Client.
+
 ## Struct (结构)
-ZKConfig has two main component: ZConfig and ZConnection, ZConfig is an config container, contains config content and other base information(eg. modified time). ZConnection is an object, represent a client connect to the zookeeper via zkconfig-client.
-ZKConfig 包含两个主要构建，ZConfig和ZConnection。 ZConfig是一个配置容器，包含了配置的内容和其他的一些基本信息信息（如修改时间）. ZConnection是一个客户端通过zkconfig-client连接zookeeper的实例。
+ZKConfig has two main components: ZConfig and ZConnection, ZConfig is an config container, contains config content and other base information(eg. modified time). ZConnection is an object, represent a client connect to the zookeeper via zkconfig-client.
+ZKConfig 包含两个主要组件，ZConfig和ZConnection。 ZConfig是一个配置容器，包含了配置的内容和其他的一些基本信息信息（如修改时间）. ZConnection是一个客户端通过zkconfig-client连接zookeeper的实例。
 ### ZConfig
 An instance for a config: Base information and config content. Base information are：
 配置实例：包括基本信息和配置的内容，其中基本信息包括：
